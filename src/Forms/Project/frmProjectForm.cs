@@ -843,6 +843,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             this.Project.IdSet = this._applicationEditForm.IdSet;
             this.UpdateListViewItemComp(this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag], this.lsvCompany.SelectedItems[0]);
             this.UpdateListViewItemAppl(this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag].Applications[(int)this.lsvApplication.SelectedItems[0].Tag], this.lsvApplication.SelectedItems[0]);
+            this.lsvApplication_SelectedIndexChanged(sender, e);
         }
 
         private void companyEditForm_CompanyChanged(object sender, EventArgs e)
