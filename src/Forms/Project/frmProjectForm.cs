@@ -851,6 +851,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag] = this._companyEditForm.Company;
             this.Project.IdSet = this._companyEditForm.IdSet;
             this.UpdateListViewItemComp(this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag], this.lsvCompany.SelectedItems[0]);
+            this.lsvCompany_SelectedIndexChanged(sender, e);
         }
         #endregion
         #endregion
