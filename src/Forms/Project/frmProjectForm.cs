@@ -78,6 +78,16 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
         private CompanySearchForm _companySearchForm;
 
         /// <summary>
+        /// Initial Font of the Application ListView
+        /// </summary>
+        private readonly Font _initialFontApplicationListview = null;
+
+        /// <summary>
+        /// Initial Font of the Company ListView
+        /// </summary>
+        private readonly Font _initialFontCompanyListview = null;
+
+        /// <summary>
         /// Form to show reminders
         /// </summary>
         private ApplicationSearchForm _searchFormApplication;
@@ -110,6 +120,8 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             InitializeComponent();
             this.nudQuickFilterCompanyId.Maximum = int.MaxValue;
             this._systemChanged = true;
+            this._initialFontApplicationListview = new Font(this.lsvApplication.Font, this.lsvApplication.Font.Style);
+            this._initialFontCompanyListview = new Font(this.lsvCompany.Font, this.lsvCompany.Font.Style);
             this.Project = project;
             this.Project.ProjectChanged += new EventHandler(this.project_ProjectChanged);
 
@@ -187,11 +199,14 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
         /// <param name="listViewItem">ListViewItem to Update</param>
         private void UpdateListViewItemAppl(ApplicationItem application, ListViewItem listViewItem)
         {
+            Font ItemFont = new Font(this._initialFontApplicationListview, this._initialFontApplicationListview.Style);
             ReminderItem NextReminder = application.ReminderNext;
             ProgressItem ProgressMax = application.ProgressMax;
 
+            if (application.ReminderNext != null) ItemFont = new Font(ItemFont, ItemFont.Style | FontStyle.Bold);
+
             listViewItem.BackColor = ProgressMax == null ? Color.Empty : ProgressMax.Color;
-            listViewItem.Font = application.ReminderNext == null ? listViewItem.Font : new Font(listViewItem.Font, listViewItem.Font.Style | FontStyle.Bold);
+            listViewItem.Font = ItemFont;
             listViewItem.ForeColor = Toolbox.ColorAndPicture.Color.IdealTextColor(ProgressMax == null ? BackColor : ProgressMax.Color);
             listViewItem.ImageIndex = application.ImageIndex;
             listViewItem.Tag = application.Id;
@@ -221,12 +236,15 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
         /// <param name="listViewItem">ListViewItem to Update</param>
         private void UpdateListViewItemComp(CompanyItem company, ListViewItem listViewItem)
         {
+            Font ItemFont = new Font(this._initialFontCompanyListview, this._initialFontCompanyListview.Style);
             ReminderItem NextReminder = company.ReminderNext;
             ProgressItem StateWeightetMax = company.ProgressWeightetMax;
 
+            if (company.ReminderNext != null) ItemFont = new Font(ItemFont, ItemFont.Style | FontStyle.Bold);
+            if (company.Terminated) ItemFont = new Font(ItemFont, ItemFont.Style | FontStyle.Strikeout);
+
             listViewItem.BackColor = StateWeightetMax == null ? Color.Empty : StateWeightetMax.Color;
-            listViewItem.Font = company.ReminderNext == null ? listViewItem.Font : new Font(listViewItem.Font, listViewItem.Font.Style | FontStyle.Bold);
-            listViewItem.Font = !company.Terminated ? listViewItem.Font : new Font(listViewItem.Font, listViewItem.Font.Style | FontStyle.Strikeout);
+            listViewItem.Font = ItemFont;
             listViewItem.ForeColor = Toolbox.ColorAndPicture.Color.IdealTextColor(StateWeightetMax == null ? BackColor : StateWeightetMax.Color);
             listViewItem.ImageIndex = company.ColorMarker;
             listViewItem.Tag = company.Id;
