@@ -505,7 +505,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
         private void chkApplicationArchive_CheckedChanged(object sender, EventArgs e)
         {
             if (this.lsvApplication.SelectedItems.Count != 1) return;
-            ApplicationItem SelApplication = (ApplicationItem)this.prgApplication.SelectedObject;
+            ApplicationItem SelApplication = (ApplicationItem)this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag].Applications[(int)this.lsvApplication.SelectedItems[0].Tag];
             SelApplication.Archive = this.chkApplicationArchive.Checked;
             this.UpdateListViewItemAppl(SelApplication, this.lsvApplication.SelectedItems[0]);
             this.lsvApplication_SelectedIndexChanged(sender, e);
@@ -514,7 +514,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
         private void chkCompanyTerminated_CheckedChanged(object sender, EventArgs e)
         {
             if (this.lsvCompany.SelectedItems.Count != 1) return;
-            CompanyItem SelCompany = (CompanyItem)this.prgCompany.SelectedObject;
+            CompanyItem SelCompany = (CompanyItem)this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag];
             SelCompany.Terminated = this.chkCompanyTerminated.Checked;
             this.UpdateListViewItemComp(SelCompany, this.lsvCompany.SelectedItems[0]);
             this.lsvCompany_SelectedIndexChanged(sender, e);
