@@ -361,6 +361,8 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
                 this.btnCompanyGoToCareerpage.Enabled = Validation.IsValidUri(SelCompany.ContactCareerPage);
                 this.btnCompanyGoToHomepage.Enabled = Validation.IsValidUri(SelCompany.ContactHomepage);
                 this.btnCompanyReport.Enabled = true;
+                this.chkCompanyTerminated.Enabled = true;
+                this.chkCompanyTerminated.Checked = SelCompany.Terminated;
 
                 this.mnuProjectForm_Application_Add.Enabled = true;
                 this.mnuProjectForm_Company_Delete.Enabled = true;
@@ -379,6 +381,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
                 this.btnCompanyGoToCareerpage.Enabled = false;
                 this.btnCompanyGoToHomepage.Enabled = false;
                 this.btnCompanyReport.Enabled = false;
+                this.chkCompanyTerminated.Enabled = false;
 
                 this.mnuProjectForm_Application_Add.Enabled = false;
                 this.mnuProjectForm_Company_Delete.Enabled = this.lsvCompany.SelectedItems.Count > 0;
@@ -474,6 +477,15 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             {
                 _ = ex;
             }
+        }
+
+        private void chkCompanyTerminated_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.lsvCompany.SelectedItems.Count != 1) return;
+            CompanyItem SelCompany = (CompanyItem)this.prgCompany.SelectedObject;
+            SelCompany.Terminated = this.chkCompanyTerminated.Checked;
+            this.UpdateListViewItemComp(SelCompany, this.lsvCompany.SelectedItems[0]);
+            this.lsvCompany_SelectedIndexChanged(sender, e);
         }
 
         private void FilterItem_Changed(object sender, EventArgs e)

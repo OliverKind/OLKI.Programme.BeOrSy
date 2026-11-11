@@ -32,6 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProjectForm));
             this.spcMain = new System.Windows.Forms.SplitContainer();
             this.spcCompany = new System.Windows.Forms.SplitContainer();
+            this.chkCompanyTerminated = new System.Windows.Forms.CheckBox();
             this.btnCompanyAdd = new System.Windows.Forms.Button();
             this.btnCompanyEdit = new System.Windows.Forms.Button();
             this.btnCompanyDelete = new System.Windows.Forms.Button();
@@ -180,6 +181,7 @@
             // 
             // spcCompany.Panel1
             // 
+            this.spcCompany.Panel1.Controls.Add(this.chkCompanyTerminated);
             this.spcCompany.Panel1.Controls.Add(this.btnCompanyAdd);
             this.spcCompany.Panel1.Controls.Add(this.btnCompanyEdit);
             this.spcCompany.Panel1.Controls.Add(this.btnCompanyDelete);
@@ -191,7 +193,7 @@
             this.spcCompany.Panel1.Controls.Add(this.lblCompanyMain);
             this.spcCompany.Panel1.Controls.Add(this.lsvCompany);
             this.spcCompany.Panel1.Controls.Add(this.grbFilter);
-            this.spcCompany.Panel1MinSize = 550;
+            this.spcCompany.Panel1MinSize = 700;
             // 
             // spcCompany.Panel2
             // 
@@ -199,9 +201,21 @@
             this.spcCompany.Panel2.Controls.Add(this.lblCompanyDetail);
             this.spcCompany.Panel2MinSize = 200;
             this.spcCompany.Size = new System.Drawing.Size(961, 335);
-            this.spcCompany.SplitterDistance = 635;
+            this.spcCompany.SplitterDistance = 700;
             this.spcCompany.TabIndex = 0;
             this.spcCompany.SplitterMoved += new System.Windows.Forms.SplitterEventHandler(this.spcCompany_SplitterMoved);
+            // 
+            // chkCompanyTerminated
+            // 
+            this.chkCompanyTerminated.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkCompanyTerminated.AutoSize = true;
+            this.chkCompanyTerminated.Location = new System.Drawing.Point(458, 309);
+            this.chkCompanyTerminated.Name = "chkCompanyTerminated";
+            this.chkCompanyTerminated.Size = new System.Drawing.Size(129, 17);
+            this.chkCompanyTerminated.TabIndex = 7;
+            this.chkCompanyTerminated.Text = "Firma wurde aufgelöst";
+            this.chkCompanyTerminated.UseVisualStyleBackColor = false;
+            this.chkCompanyTerminated.CheckedChanged += new System.EventHandler(this.chkCompanyTerminated_CheckedChanged);
             // 
             // btnCompanyAdd
             // 
@@ -235,10 +249,10 @@
             // 
             this.btnCompanyDelete.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCompanyDelete.Image = global::OLKI.Programme.BeOrSy.Properties.Resources.Delete;
-            this.btnCompanyDelete.Location = new System.Drawing.Point(528, 304);
+            this.btnCompanyDelete.Location = new System.Drawing.Point(593, 304);
             this.btnCompanyDelete.Name = "btnCompanyDelete";
             this.btnCompanyDelete.Size = new System.Drawing.Size(100, 24);
-            this.btnCompanyDelete.TabIndex = 7;
+            this.btnCompanyDelete.TabIndex = 8;
             this.btnCompanyDelete.Text = "Löschen";
             this.btnCompanyDelete.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnCompanyDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -336,7 +350,7 @@
             this.lsvCompany.Location = new System.Drawing.Point(3, 135);
             this.lsvCompany.Name = "lsvCompany";
             this.lsvCompany.SelectAllKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.A)));
-            this.lsvCompany.Size = new System.Drawing.Size(625, 163);
+            this.lsvCompany.Size = new System.Drawing.Size(690, 163);
             this.lsvCompany.SmallImageList = this.imlColorMarkers;
             this.lsvCompany.TabIndex = 1;
             this.lsvCompany.UseCompatibleStateImageBehavior = false;
@@ -608,7 +622,7 @@
             this.prgCompany.LineColor = System.Drawing.SystemColors.ControlDark;
             this.prgCompany.Location = new System.Drawing.Point(3, 23);
             this.prgCompany.Name = "prgCompany";
-            this.prgCompany.Size = new System.Drawing.Size(317, 305);
+            this.prgCompany.Size = new System.Drawing.Size(252, 305);
             this.prgCompany.TabIndex = 1;
             this.prgCompany.ViewBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.prgCompany.PropertyValueChanged += new System.Windows.Forms.PropertyValueChangedEventHandler(this.prgCompany_PropertyValueChanged);
@@ -1392,5 +1406,6 @@
         internal System.Windows.Forms.MenuStrip mnuProjectForm;
         private System.Windows.Forms.ToolStripMenuItem mnuProjectForm_Company_Export;
         private System.Windows.Forms.ToolStripMenuItem mnuProjectForm_Company_Import;
+        private System.Windows.Forms.CheckBox chkCompanyTerminated;
     }
 }
