@@ -134,6 +134,7 @@
             this.mnuProjectForm_List = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuProjectForm_List_Application = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuProjectForm_List_Reminder = new System.Windows.Forms.ToolStripMenuItem();
+            this.chkApplicationArchive = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.spcMain)).BeginInit();
             this.spcMain.Panel1.SuspendLayout();
             this.spcMain.Panel2.SuspendLayout();
@@ -645,6 +646,7 @@
             // 
             // spcApplication.Panel1
             // 
+            this.spcApplication.Panel1.Controls.Add(this.chkApplicationArchive);
             this.spcApplication.Panel1.Controls.Add(this.btnApplicationEdit);
             this.spcApplication.Panel1.Controls.Add(this.btnApplicationDelete);
             this.spcApplication.Panel1.Controls.Add(this.btnApplicationGoToDir);
@@ -653,7 +655,7 @@
             this.spcApplication.Panel1.Controls.Add(this.lsvApplication);
             this.spcApplication.Panel1.Controls.Add(this.btnApplicationAdd);
             this.spcApplication.Panel1.Controls.Add(this.lblApplicationMain);
-            this.spcApplication.Panel1MinSize = 550;
+            this.spcApplication.Panel1MinSize = 700;
             // 
             // spcApplication.Panel2
             // 
@@ -661,7 +663,7 @@
             this.spcApplication.Panel2.Controls.Add(this.lblApplicationDetail);
             this.spcApplication.Panel2MinSize = 200;
             this.spcApplication.Size = new System.Drawing.Size(961, 225);
-            this.spcApplication.SplitterDistance = 635;
+            this.spcApplication.SplitterDistance = 700;
             this.spcApplication.TabIndex = 0;
             this.spcApplication.SplitterMoved += new System.Windows.Forms.SplitterEventHandler(this.spcApplication_SplitterMoved);
             // 
@@ -683,7 +685,7 @@
             // 
             this.btnApplicationDelete.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnApplicationDelete.Image = global::OLKI.Programme.BeOrSy.Properties.Resources.Delete;
-            this.btnApplicationDelete.Location = new System.Drawing.Point(528, 194);
+            this.btnApplicationDelete.Location = new System.Drawing.Point(593, 194);
             this.btnApplicationDelete.Name = "btnApplicationDelete";
             this.btnApplicationDelete.Size = new System.Drawing.Size(100, 24);
             this.btnApplicationDelete.TabIndex = 5;
@@ -750,7 +752,7 @@
             this.lsvApplication.Location = new System.Drawing.Point(3, 23);
             this.lsvApplication.Name = "lsvApplication";
             this.lsvApplication.SelectAllKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.A)));
-            this.lsvApplication.Size = new System.Drawing.Size(625, 165);
+            this.lsvApplication.Size = new System.Drawing.Size(690, 165);
             this.lsvApplication.SmallImageList = this.imlApplicationType;
             this.lsvApplication.TabIndex = 1;
             this.lsvApplication.UseCompatibleStateImageBehavior = false;
@@ -851,7 +853,7 @@
             this.prgApplication.LineColor = System.Drawing.SystemColors.ControlDark;
             this.prgApplication.Location = new System.Drawing.Point(3, 23);
             this.prgApplication.Name = "prgApplication";
-            this.prgApplication.Size = new System.Drawing.Size(312, 195);
+            this.prgApplication.Size = new System.Drawing.Size(247, 195);
             this.prgApplication.TabIndex = 1;
             this.prgApplication.ViewBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.prgApplication.PropertyValueChanged += new System.Windows.Forms.PropertyValueChangedEventHandler(this.prgApplication_PropertyValueChanged);
@@ -1260,6 +1262,18 @@
             this.mnuProjectForm_List_Reminder.Text = "Erinnerungen";
             this.mnuProjectForm_List_Reminder.Click += new System.EventHandler(this.mnuProjectForm_List_Reminder_Click);
             // 
+            // chkApplicationArchive
+            // 
+            this.chkApplicationArchive.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkApplicationArchive.AutoSize = true;
+            this.chkApplicationArchive.Location = new System.Drawing.Point(461, 199);
+            this.chkApplicationArchive.Name = "chkApplicationArchive";
+            this.chkApplicationArchive.Size = new System.Drawing.Size(126, 17);
+            this.chkApplicationArchive.TabIndex = 10;
+            this.chkApplicationArchive.Text = "Bewerbung archiviert";
+            this.chkApplicationArchive.UseVisualStyleBackColor = true;
+            this.chkApplicationArchive.CheckedChanged += new System.EventHandler(this.chkApplicationArchive_CheckedChanged);
+            // 
             // ProjectForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1407,5 +1421,6 @@
         private System.Windows.Forms.ToolStripMenuItem mnuProjectForm_Company_Export;
         private System.Windows.Forms.ToolStripMenuItem mnuProjectForm_Company_Import;
         private System.Windows.Forms.CheckBox chkCompanyTerminated;
+        private System.Windows.Forms.CheckBox chkApplicationArchive;
     }
 }

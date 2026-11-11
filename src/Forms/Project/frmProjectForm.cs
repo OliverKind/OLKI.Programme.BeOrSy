@@ -305,11 +305,15 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
 
             if (this.lsvApplication.SelectedItems.Count == 1)
             {
+                ApplicationItem SelApplication = this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag].Applications[(int)this.lsvApplication.SelectedItems[0].Tag];
+
                 this.btnApplicationDelete.Enabled = true;
                 this.btnApplicationDuplicate.Enabled = true;
                 this.btnApplicationEdit.Enabled = true;
                 this.btnApplicationGoToDir.Enabled = true;
                 this.btnApplicationReport.Enabled = true;
+                this.chkApplicationArchive.Enabled = true;
+                this.chkApplicationArchive.Checked = SelApplication.Archive;
 
                 this.mnuProjectForm_Application_Delete.Enabled = true;
                 this.mnuProjectForm_Application_Duplicate.Enabled = true;
@@ -324,6 +328,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
                 this.btnApplicationEdit.Enabled = false;
                 this.btnApplicationGoToDir.Enabled = false;
                 this.btnApplicationReport.Enabled = false;
+                this.chkApplicationArchive.Enabled = false;
 
                 this.mnuProjectForm_Application_Delete.Enabled = this.lsvApplication.SelectedItems.Count > 0;
                 this.mnuProjectForm_Application_Duplicate.Enabled = false;
@@ -495,6 +500,15 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             {
                 _ = ex;
             }
+        }
+
+        private void chkApplicationArchive_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.lsvApplication.SelectedItems.Count != 1) return;
+            ApplicationItem SelApplication = (ApplicationItem)this.prgApplication.SelectedObject;
+            SelApplication.Archive = this.chkApplicationArchive.Checked;
+            this.UpdateListViewItemAppl(SelApplication, this.lsvApplication.SelectedItems[0]);
+            this.lsvApplication_SelectedIndexChanged(sender, e);
         }
 
         private void chkCompanyTerminated_CheckedChanged(object sender, EventArgs e)
