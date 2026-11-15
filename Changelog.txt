@@ -1,4 +1,15 @@
 # BeOrSy - Bewerbungsorganisationssystem
+## [3.3.3.23] - 2026-11-15
+### Added
+ - CompanyTerminated Checkbox to project main form
+ - ApplicationArchived Checkbox to project main form
+
+### Fixed
+- Application Item font not updated, if application was changed
+- Application Property Grid an Controls where not updated, if application was changed at form
+- Company Item font not updated, if company was changed
+- Company Property Grid an Controls where not updated, if company was changed at form
+
 ## [3.3.2.22] - 2025-09-18
 ### Fixed
 - Apllication MainForm state and size not saved
