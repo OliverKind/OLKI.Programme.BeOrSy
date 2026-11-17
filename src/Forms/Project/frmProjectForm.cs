@@ -417,6 +417,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
 
                 this.spcMain.Panel2.Enabled = false;
             }
+            this.ListViewIndexChanged?.Invoke(this, EventArgs.Empty);
             this._systemChanged = false;
 
             this.lsvApplication.Sort(this.Project.Settings.LsvAppOrder);
