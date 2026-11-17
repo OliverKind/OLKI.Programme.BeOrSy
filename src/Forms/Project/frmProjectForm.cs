@@ -301,6 +301,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
 
         private void lsvApplication_SelectedIndexChanged(object sender, EventArgs e)
         {
+            this._systemChanged = true;
             this.prgApplication.SelectedObject = this.lsvApplication.SelectedItems.Count == 1 ? this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag].Applications[(int)this.lsvApplication.SelectedItems[0].Tag] : null;
 
             if (this.lsvApplication.SelectedItems.Count == 1)
@@ -338,6 +339,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             }
 
             this.ListViewIndexChanged?.Invoke(this, EventArgs.Empty);
+            this._systemChanged = false;
         }
 
         private void lsvCompany_ColumnClick(object sender, ColumnClickEventArgs e)
@@ -359,6 +361,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
 
         private void lsvCompany_SelectedIndexChanged(object sender, EventArgs e)
         {
+            this._systemChanged = true;
             this.prgCompany.SelectedObject = this.lsvCompany.SelectedItems.Count == 1 ? this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag] : null;
 
             this.lsvCompany.BeginUpdate();
@@ -414,6 +417,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
 
                 this.spcMain.Panel2.Enabled = false;
             }
+            this._systemChanged = false;
 
             this.lsvApplication.Sort(this.Project.Settings.LsvAppOrder);
             this.lsvApplication_SelectedIndexChanged(sender, e);
@@ -422,11 +426,13 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
 
         private void prgApplication_PropertyValueChanged(object s, PropertyValueChangedEventArgs e)
         {
+            if (this._systemChanged) return;
             if (this.lsvApplication.SelectedItems.Count == 1) this.UpdateListViewItemAppl((ApplicationItem)this.prgApplication.SelectedObject, this.lsvApplication.SelectedItems[0]);
         }
 
         private void prgCompany_PropertyValueChanged(object s, PropertyValueChangedEventArgs e)
         {
+            if (this._systemChanged) return;
             if (this.lsvCompany.SelectedItems.Count == 1)
             {
                 CompanyItem SelCompany = (CompanyItem)this.prgCompany.SelectedObject;
