@@ -139,7 +139,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             this.chkQuickFilterCompanyTerminated.CheckState = this.Project.Settings.QuickFilterCompanyTerminated;
             this.txtQuickFilterCompanyTitle.Text = this.Project.Settings.QuickFilterCompanyTitle;
             this.cboQuickFilterCompanyTrade.Text = this.Project.Settings.QuickFilterCompanyTrade;
-            project.FillComboBoxDropDown(this.cboQuickFilterCompanyCity, null, null, this.cboQuickFilterCompanyTrade);
+            this.Project.FillComboBoxDropDown(this.cboQuickFilterCompanyCity, null, null, this.cboQuickFilterCompanyTrade);
             this.chkQuickFilterCompanyAppProgressMode_CheckStateChanged(this, EventArgs.Empty);
 
             //Load Companys
@@ -904,6 +904,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             this.Project.IdSet = this._companyEditForm.IdSet;
             this.UpdateListViewItemComp(this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag], this.lsvCompany.SelectedItems[0]);
             this.lsvCompany_SelectedIndexChanged(sender, e);
+            this.Project.FillComboBoxDropDown(null, null, null, this.cboQuickFilterCompanyTrade);
         }
         #endregion
         #endregion
