@@ -44,9 +44,9 @@
             this.btnAdressPostcodeAuto = new System.Windows.Forms.Button();
             this.btnAdressToClipboard = new System.Windows.Forms.Button();
             this.chkTerminated = new System.Windows.Forms.CheckBox();
-            this.cboAdressCountry = new System.Windows.Forms.ComboBox();
-            this.cboAdressState = new System.Windows.Forms.ComboBox();
-            this.cboAdressCity = new System.Windows.Forms.ComboBox();
+            this.cboAdressCountry = new OLKI.Toolbox.Widgets.ExtComboBox();
+            this.cboAdressState = new OLKI.Toolbox.Widgets.ExtComboBox();
+            this.cboAdressCity = new OLKI.Toolbox.Widgets.ExtComboBox();
             this.txtAdressStreet = new System.Windows.Forms.TextBox();
             this.lblAdressCountry = new System.Windows.Forms.Label();
             this.lblAdressState = new System.Windows.Forms.Label();
@@ -87,7 +87,7 @@
             this.btnAccept = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.lblTrade = new System.Windows.Forms.Label();
-            this.cboTrade = new System.Windows.Forms.ComboBox();
+            this.cboTrade = new OLKI.Toolbox.Widgets.ExtComboBox();
             this.tolCompany = new System.Windows.Forms.ToolStrip();
             this.tolC_btnGoToFolder = new System.Windows.Forms.ToolStripButton();
             this.tolC_lblId = new System.Windows.Forms.ToolStripLabel();
@@ -842,9 +842,9 @@
         private System.Windows.Forms.GroupBox grbComment;
         private System.Windows.Forms.TabPage tpTabCompany_Common;
         private System.Windows.Forms.GroupBox grbAddress;
-        private System.Windows.Forms.ComboBox cboAdressCountry;
-        private System.Windows.Forms.ComboBox cboAdressState;
-        private System.Windows.Forms.ComboBox cboAdressCity;
+        private OLKI.Toolbox.Widgets.ExtComboBox cboAdressCountry;
+        private OLKI.Toolbox.Widgets.ExtComboBox cboAdressState;
+        private OLKI.Toolbox.Widgets.ExtComboBox cboAdressCity;
         private System.Windows.Forms.TextBox txtAdressStreet;
         private System.Windows.Forms.Label lblAdressCountry;
         private System.Windows.Forms.Label lblAdressState;
@@ -875,7 +875,7 @@
         private System.Windows.Forms.TabPage tpTabCompany_Reminders;
         private System.Windows.Forms.TabPage tpTabCompany_Files;
         private System.Windows.Forms.Label lblTrade;
-        private System.Windows.Forms.ComboBox cboTrade;
+        private OLKI.Toolbox.Widgets.ExtComboBox cboTrade;
         private System.Windows.Forms.CheckBox chkTerminated;
         internal System.Windows.Forms.Button btnAccept;
         private System.Windows.Forms.TabPage tpTabCompany_Contacts;

@@ -62,8 +62,8 @@
             this.btnFilterCompanyDetail = new System.Windows.Forms.Button();
             this.chkQuickFilterCompanyAppProgressMode = new System.Windows.Forms.CheckBox();
             this.txtQuickFilterCompanyTitle = new System.Windows.Forms.TextBox();
-            this.cboQuickFilterCompanyTrade = new System.Windows.Forms.ComboBox();
-            this.cboQuickFilterCompanyCity = new System.Windows.Forms.ComboBox();
+            this.cboQuickFilterCompanyTrade = new OLKI.Toolbox.Widgets.ExtComboBox();
+            this.cboQuickFilterCompanyCity = new OLKI.Toolbox.Widgets.ExtComboBox();
             this.btnFilterCompany = new System.Windows.Forms.Button();
             this.btnFilterReset = new System.Windows.Forms.Button();
             this.chkQuickFilterCompanyTerminated = new System.Windows.Forms.CheckBox();
@@ -1390,8 +1390,8 @@
         private System.Windows.Forms.Button btnCompanyAdd;
         private System.Windows.Forms.CheckBox chkQuickFilterCompanyAppProgressMode;
         private System.Windows.Forms.TextBox txtQuickFilterCompanyTitle;
-        private System.Windows.Forms.ComboBox cboQuickFilterCompanyTrade;
-        private System.Windows.Forms.ComboBox cboQuickFilterCompanyCity;
+        private OLKI.Toolbox.Widgets.ExtComboBox cboQuickFilterCompanyTrade;
+        private OLKI.Toolbox.Widgets.ExtComboBox cboQuickFilterCompanyCity;
         private System.Windows.Forms.CheckBox chkQuickFilterCompanyTerminated;
         private System.Windows.Forms.PropertyGrid prgCompany;
         private System.Windows.Forms.Button btnApplicationReport;
