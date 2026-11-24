@@ -92,7 +92,7 @@ namespace OLKI.Programme.BeOrSy.src.Project
             {
                 this._changed = value;
                 this.DateItemEdited = DateTime.Now;
-                this.ItemChanged?.Invoke(this, EventArgs.Empty);
+                if (!this.SupressItemChangedEvent) this.ItemChanged?.Invoke(this, EventArgs.Empty);
             }
         }
 
@@ -182,6 +182,11 @@ namespace OLKI.Programme.BeOrSy.src.Project
         [DisplayName("Neuer Eintrag")]
         [ReadOnly(true)]
         public NewItemStateFlag NewItemState { get; set; } = NewItemStateFlag.NewInitial;
+
+        /// <summary>
+        /// Gets or sets whether changed events are suppressed.
+        /// </summary>
+        public bool SupressItemChangedEvent { get; set; } = false;
 
         /// <summary>
         /// The Name of the Item
