@@ -904,7 +904,7 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project
             this.Project.IdSet = this._companyEditForm.IdSet;
             this.UpdateListViewItemComp(this.Project.Companies[(int)this.lsvCompany.SelectedItems[0].Tag], this.lsvCompany.SelectedItems[0]);
             this.lsvCompany_SelectedIndexChanged(sender, e);
-            this.Project.FillComboBoxDropDown(null, null, null, this.cboQuickFilterCompanyTrade);
+            this.Project.FillComboBoxDropDown(this.cboQuickFilterCompanyCity, null, null, this.cboQuickFilterCompanyTrade);
         }
         #endregion
         #endregion
