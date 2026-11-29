@@ -64,6 +64,11 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project.SubForms
         /// Changes are system intern
         /// </summary>
         private bool _systemChanged = false;
+
+        /// <summary>
+        /// List with Trade elements
+        /// </summary>
+        List<TradeItem> _tradeList = new List<TradeItem>();
         #endregion
 
         #region Methods
@@ -77,7 +82,6 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project.SubForms
             this._progTemplMaxId = project.IdSet.Clone().ProT;
             this._project = project;
             this._systemChanged = true;
-
 
             this.txtApplTemplPath.Text = this._project.Settings.ApplTemplPath;
             this.txtCompTemplPath.Text = this._project.Settings.CompTemplPath;
@@ -114,8 +118,22 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project.SubForms
             this.chkTemplateWeight.Enabled = Properties.Settings.Default.ProgressAllowWeightOverride;
             this.chkTemplateWeight_CheckedChanged(this, EventArgs.Empty);
             this.lsvProgressTemplates_SelectedIndexChanged(this, EventArgs.Empty);
-            this._systemChanged = false;
 
+            this.lsvTrades.Items.Clear();
+            foreach (CompanyItem CompanyItem in this._project.Companies.Values.OrderBy(o => o.Trade, StringComparer.OrdinalIgnoreCase))
+            {
+
+                if (this._tradeList.Any(x => x.Title == CompanyItem.Trade)) continue;
+                TradeItem NewTradeItem = new TradeItem(CompanyItem.Trade);
+                this._tradeList.Add(NewTradeItem);
+                ListViewItem NewItem = new ListViewItem();
+                this.lsvTrades.FillUpSubItems(NewItem);
+                this.UpdateTradeListViewItem(NewTradeItem, NewItem);
+                this.lsvTrades.Items.Add(NewItem);
+            }
+            this.lsvTrades_SelectedIndexChanged(this, EventArgs.Empty);
+
+            this._systemChanged = false;
             this.chkDirectoryAddTitle_CheckedChanged(this, EventArgs.Empty);
         }
 
@@ -140,6 +158,29 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project.SubForms
             foreach (ProgressItem ProgressItem in this._progTempl.Values.OrderBy(o => o.Order))
             {
                 this._project.Settings.ProgressTemplateList.Add(ProgressItem.Id, ProgressItem.Clone());
+            }
+
+            foreach (TradeItem TradeItem in this._tradeList)
+            {
+                if (TradeItem.Delete == ItemBase.DeleteFlag.None) continue;
+                if (TradeItem.TitleNew.Equals(TradeItem.Title) || TradeItem.TitleNew.Equals("")) continue;
+                foreach (CompanyItem companyItem in this._project.Companies.Values)
+                {
+                    if (!companyItem.Trade.Equals(TradeItem.Title)) continue;
+                    if (TradeItem.Delete != ItemBase.DeleteFlag.None)
+                    {
+                        companyItem.SupressItemChangedEvent = true;
+                        companyItem.Trade = "";
+                        companyItem.SupressItemChangedEvent = false;
+
+                    }
+                    else if (!TradeItem.TitleNew.Equals(TradeItem.Title))
+                    {
+                        companyItem.SupressItemChangedEvent = true;
+                        companyItem.Trade = TradeItem.TitleNew;
+                        companyItem.SupressItemChangedEvent = false;
+                    }
+                }
             }
             this._project.Changed = true;
         }
@@ -425,6 +466,19 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project.SubForms
         }
 
         /// <summary>
+        /// Update the defined Trade Item in ListView
+        /// </summary>
+        /// <param name="trade">Trade to update in ListView</param>
+        /// <param name="listViewItem">ListViewItem to update</param>
+        private void UpdateTradeListViewItem(TradeItem trade, ListViewItem listViewItem)
+        {
+            listViewItem.ImageIndex = (int)trade.Delete;
+            listViewItem.Tag = trade;
+            listViewItem.Text = trade.Title;
+            listViewItem.SubItems[1].Text = trade.TitleNew;
+        }
+
+        /// <summary>
         /// Made a recalculation of the state weights
         /// </summary>
         private void RecalcProgressWeightAndOrder()
@@ -543,6 +597,96 @@ namespace OLKI.Programme.BeOrSy.src.Forms.Project.SubForms
             this._selectedProgItem.Weight = (int)this.nudDirectoryTitleLength.Value;
             this.UpdateProgressListViewItem(this._selectedProgItem, this.lsvProgressTemplates.SelectedItems[0]);
             this.prgProgressTemplateEditor.Refresh();
+        }
+        #endregion
+
+        #region Manage Trades
+        private void btnTradeItemDelete_Click(object sender, EventArgs e)
+        {
+            if (this._systemChanged) return;
+            if (this.lsvTrades.SelectedItems.Count == 0) return;
+            if (this.lsvTrades.SelectedItems.Count == 1)
+            {
+                TradeItem TradeItem = (TradeItem)this.lsvTrades.SelectedItems[0].Tag;
+                TradeItem.Delete = ItemBase.DeleteFlag.DeleteOnlyEntry;
+                this.UpdateTradeListViewItem(TradeItem, this.lsvTrades.SelectedItems[0]);
+                this.lsvTrades_SelectedIndexChanged(this, EventArgs.Empty);
+            }
+            else if (this.lsvTrades.SelectedItems.Count > 1)
+            {
+                foreach (ListViewItem ListViewItem in this.lsvTrades.SelectedItems)
+                {
+                    TradeItem TradeItem = (TradeItem)ListViewItem.Tag;
+                    TradeItem.Delete = ItemBase.DeleteFlag.DeleteOnlyEntry;
+                    this.UpdateTradeListViewItem(TradeItem, ListViewItem);
+                }
+            }
+        }
+
+        private void btnTradeItemUndoDelete_Click(object sender, EventArgs e)
+        {
+            if (this._systemChanged) return;
+            if (this.lsvTrades.SelectedItems.Count == 0) return;
+            if (this.lsvTrades.SelectedItems.Count == 1)
+            {
+                TradeItem TradeItem = (TradeItem)this.lsvTrades.SelectedItems[0].Tag;
+                TradeItem.Delete = ItemBase.DeleteFlag.None;
+                this.UpdateTradeListViewItem(TradeItem, this.lsvTrades.SelectedItems[0]);
+                this.lsvTrades_SelectedIndexChanged(this, EventArgs.Empty);
+            }
+            else if (this.lsvTrades.SelectedItems.Count > 1)
+            {
+                foreach (ListViewItem ListViewItem in this.lsvTrades.SelectedItems)
+                {
+                    TradeItem TradeItem = (TradeItem)ListViewItem.Tag;
+                    TradeItem.Delete = ItemBase.DeleteFlag.None;
+                    this.UpdateTradeListViewItem(TradeItem, ListViewItem);
+                }
+            }
+        }
+
+        private void lsvTrades_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            this._systemChanged = true;
+            if (this.lsvTrades.SelectedItems.Count == 1)
+            {
+                TradeItem TradeItem = (TradeItem)this.lsvTrades.SelectedItems[0].Tag;
+                this.btnTradeItemDelete.Enabled = TradeItem.Delete == ItemBase.DeleteFlag.None;
+                this.btnTradeItemUndoDelete.Enabled = TradeItem.Delete != ItemBase.DeleteFlag.None;
+                this.grbEditTradeItem.Enabled = true;
+                this.txtTradeItemTitle.Enabled = true;
+                if (TradeItem.TitleNew.Equals(""))
+                {
+                    this.txtTradeItemTitle.Text = TradeItem.Title;
+                }
+                else
+                {
+                    this.txtTradeItemTitle.Text = TradeItem.TitleNew.Equals(TradeItem.Title) ? TradeItem.Title : TradeItem.TitleNew;
+                }
+            }
+            else if (this.lsvTrades.SelectedItems.Count > 1)
+            {
+                this.btnTradeItemDelete.Enabled = true;
+                this.btnTradeItemUndoDelete.Enabled = true;
+                this.grbEditTradeItem.Enabled = true;
+                this.txtTradeItemTitle.Enabled = false;
+                this.txtTradeItemTitle.Text = Stringtable._0x0047;
+            }
+            else
+            {
+                this.txtTradeItemTitle.Text = "";
+                this.grbEditTradeItem.Enabled = false;
+            }
+            this._systemChanged = false;
+        }
+
+        private void txtTradeItemTitle_TextChanged(object sender, EventArgs e)
+        {
+            if (this._systemChanged) return;
+            if (this.lsvTrades.SelectedItems.Count != 1) return;
+            TradeItem TradeItem = (TradeItem)this.lsvTrades.SelectedItems[0].Tag;
+            TradeItem.TitleNew = this.txtTradeItemTitle.Text;
+            this.UpdateTradeListViewItem(TradeItem, this.lsvTrades.SelectedItems[0]);
         }
         #endregion
         #endregion

@@ -500,4 +500,7 @@ Fehler:
 
 {1}</value>
   </data>
+  <data name="0x0047" xml:space="preserve">
+    <value>-- Mehrere Einträge ausgewählt --</value>
+  </data>
 </root>

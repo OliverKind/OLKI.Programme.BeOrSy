@@ -212,6 +212,7 @@
     <Compile Include="src\Project\clsItemBase.cs" />
     <Compile Include="src\Project\clsCompanyItem.cs" />
     <Compile Include="src\Project\clsContactItem.cs" />
+    <Compile Include="src\Project\clsTradeItem.cs" />
     <Compile Include="src\Project\Filter\clsReminder.cs" />
     <Compile Include="src\Project\Filter\clsApplication.cs" />
     <Compile Include="src\Project\Filter\clsCompany.cs" />
@@ -380,6 +381,8 @@
     <Content Include="Resources\Images\Icons\CompanyExport.png" />
     <Content Include="Resources\Images\Icons\CompanyImport.ico" />
     <Content Include="Resources\Images\Icons\CompanyImport.png" />
+    <Content Include="Resources\Images\Icons\CompanyTrade.ico" />
+    <Content Include="Resources\Images\Icons\CompanyTrade.png" />
     <Content Include="Resources\Images\Icons\Export.ico" />
     <Content Include="Resources\Images\Icons\Import.ico" />
     <Content Include="Resources\Images\Icons\Rename.ico" />

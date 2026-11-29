@@ -69,16 +69,26 @@
             this.nudTemplateWeight = new System.Windows.Forms.NumericUpDown();
             this.btnProgressTemplateDelete = new System.Windows.Forms.Button();
             this.btnProgressTemplateAdd = new System.Windows.Forms.Button();
-            this.prgProgressTemplateEditor = new OLKI.Toolbox.Widgets.ReadOnlyPropertyGrid();
-            this.lsvProgressTemplates = new OLKI.Toolbox.Widgets.SortListView();
-            this.chLsvProgressTemplates_Title = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.chLsvProgressTemplates_Weight = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.imlProgress = new System.Windows.Forms.ImageList(this.components);
+            this.tpTabSettings_Trade = new System.Windows.Forms.TabPage();
+            this.grbEditTradeItem = new System.Windows.Forms.GroupBox();
+            this.btnTradeItemDelete = new System.Windows.Forms.Button();
+            this.txtTradeItemTitle = new System.Windows.Forms.TextBox();
+            this.lblTradeItemTitle = new System.Windows.Forms.Label();
+            this.btnTradeItemUndoDelete = new System.Windows.Forms.Button();
+            this.imlTrades = new System.Windows.Forms.ImageList(this.components);
             this.imlRegister = new System.Windows.Forms.ImageList(this.components);
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnOk = new System.Windows.Forms.Button();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.erpProgressList = new System.Windows.Forms.ErrorProvider(this.components);
+            this.prgProgressTemplateEditor = new OLKI.Toolbox.Widgets.ReadOnlyPropertyGrid();
+            this.lsvProgressTemplates = new OLKI.Toolbox.Widgets.SortListView();
+            this.chLsvProgressTemplates_Title = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.chLsvProgressTemplates_Weight = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.lsvTrades = new OLKI.Toolbox.Widgets.SortListView();
+            this.chLsvTrades_Title = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.chLsvTrades_TitleNew = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.tabSettings.SuspendLayout();
             this.tpTabSettings_Common.SuspendLayout();
             this.grbDirectoryFormat.SuspendLayout();
@@ -87,6 +97,8 @@
             this.tpTabSettings_Progress.SuspendLayout();
             this.grbAppProgressTemplate.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudTemplateWeight)).BeginInit();
+            this.tpTabSettings_Trade.SuspendLayout();
+            this.grbEditTradeItem.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.erpProgressList)).BeginInit();
             this.SuspendLayout();
             // 
@@ -94,6 +106,7 @@
             // 
             this.tabSettings.Controls.Add(this.tpTabSettings_Common);
             this.tabSettings.Controls.Add(this.tpTabSettings_Progress);
+            this.tabSettings.Controls.Add(this.tpTabSettings_Trade);
             this.tabSettings.ImageList = this.imlRegister;
             this.tabSettings.Location = new System.Drawing.Point(12, 12);
             this.tabSettings.Multiline = true;
@@ -532,6 +545,136 @@
             this.btnProgressTemplateAdd.UseVisualStyleBackColor = true;
             this.btnProgressTemplateAdd.Click += new System.EventHandler(this.btnProgressTemplateAdd_Click);
             // 
+            // imlProgress
+            // 
+            this.imlProgress.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imlProgress.ImageStream")));
+            this.imlProgress.TransparentColor = System.Drawing.Color.Transparent;
+            this.imlProgress.Images.SetKeyName(0, "Progress_Active.png");
+            this.imlProgress.Images.SetKeyName(1, "Progress_Finish.png");
+            this.imlProgress.Images.SetKeyName(2, "Progress_FinishLowPriority.png");
+            this.imlProgress.Images.SetKeyName(3, "Progress.png");
+            // 
+            // tpTabSettings_Trade
+            // 
+            this.tpTabSettings_Trade.Controls.Add(this.grbEditTradeItem);
+            this.tpTabSettings_Trade.Controls.Add(this.lsvTrades);
+            this.tpTabSettings_Trade.ImageIndex = 2;
+            this.tpTabSettings_Trade.Location = new System.Drawing.Point(4, 23);
+            this.tpTabSettings_Trade.Name = "tpTabSettings_Trade";
+            this.tpTabSettings_Trade.Padding = new System.Windows.Forms.Padding(3);
+            this.tpTabSettings_Trade.Size = new System.Drawing.Size(680, 441);
+            this.tpTabSettings_Trade.TabIndex = 3;
+            this.tpTabSettings_Trade.Text = "Branchen verwalten";
+            this.tpTabSettings_Trade.UseVisualStyleBackColor = true;
+            // 
+            // grbEditTradeItem
+            // 
+            this.grbEditTradeItem.Controls.Add(this.btnTradeItemDelete);
+            this.grbEditTradeItem.Controls.Add(this.txtTradeItemTitle);
+            this.grbEditTradeItem.Controls.Add(this.lblTradeItemTitle);
+            this.grbEditTradeItem.Controls.Add(this.btnTradeItemUndoDelete);
+            this.grbEditTradeItem.Location = new System.Drawing.Point(6, 360);
+            this.grbEditTradeItem.Name = "grbEditTradeItem";
+            this.grbEditTradeItem.Size = new System.Drawing.Size(668, 75);
+            this.grbEditTradeItem.TabIndex = 1;
+            this.grbEditTradeItem.TabStop = false;
+            this.grbEditTradeItem.Text = "Ausgewählte Branche";
+            // 
+            // btnTradeItemDelete
+            // 
+            this.btnTradeItemDelete.Image = global::OLKI.Programme.BeOrSy.Properties.Resources.Delete;
+            this.btnTradeItemDelete.Location = new System.Drawing.Point(6, 45);
+            this.btnTradeItemDelete.Name = "btnTradeItemDelete";
+            this.btnTradeItemDelete.Size = new System.Drawing.Size(100, 24);
+            this.btnTradeItemDelete.TabIndex = 2;
+            this.btnTradeItemDelete.Text = "Löschen";
+            this.btnTradeItemDelete.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnTradeItemDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnTradeItemDelete.UseVisualStyleBackColor = true;
+            this.btnTradeItemDelete.Click += new System.EventHandler(this.btnTradeItemDelete_Click);
+            // 
+            // txtTradeItemTitle
+            // 
+            this.txtTradeItemTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.txtTradeItemTitle.Location = new System.Drawing.Point(77, 19);
+            this.txtTradeItemTitle.Name = "txtTradeItemTitle";
+            this.txtTradeItemTitle.Size = new System.Drawing.Size(585, 20);
+            this.txtTradeItemTitle.TabIndex = 1;
+            this.txtTradeItemTitle.TextChanged += new System.EventHandler(this.txtTradeItemTitle_TextChanged);
+            // 
+            // lblTradeItemTitle
+            // 
+            this.lblTradeItemTitle.AutoSize = true;
+            this.lblTradeItemTitle.Location = new System.Drawing.Point(6, 22);
+            this.lblTradeItemTitle.Name = "lblTradeItemTitle";
+            this.lblTradeItemTitle.Size = new System.Drawing.Size(65, 13);
+            this.lblTradeItemTitle.TabIndex = 0;
+            this.lblTradeItemTitle.Text = "Benennung:";
+            // 
+            // btnTradeItemUndoDelete
+            // 
+            this.btnTradeItemUndoDelete.Image = global::OLKI.Programme.BeOrSy.Properties.Resources.Undo;
+            this.btnTradeItemUndoDelete.Location = new System.Drawing.Point(112, 45);
+            this.btnTradeItemUndoDelete.Name = "btnTradeItemUndoDelete";
+            this.btnTradeItemUndoDelete.Size = new System.Drawing.Size(200, 24);
+            this.btnTradeItemUndoDelete.TabIndex = 3;
+            this.btnTradeItemUndoDelete.Text = "Löschen Rückgängig machen";
+            this.btnTradeItemUndoDelete.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnTradeItemUndoDelete.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnTradeItemUndoDelete.UseVisualStyleBackColor = true;
+            this.btnTradeItemUndoDelete.Click += new System.EventHandler(this.btnTradeItemUndoDelete_Click);
+            // 
+            // imlTrades
+            // 
+            this.imlTrades.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imlTrades.ImageStream")));
+            this.imlTrades.TransparentColor = System.Drawing.Color.Transparent;
+            this.imlTrades.Images.SetKeyName(0, "CompanyTrade.png");
+            this.imlTrades.Images.SetKeyName(1, "Delete.png");
+            // 
+            // imlRegister
+            // 
+            this.imlRegister.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imlRegister.ImageStream")));
+            this.imlRegister.TransparentColor = System.Drawing.Color.Transparent;
+            this.imlRegister.Images.SetKeyName(0, "Settings.png");
+            this.imlRegister.Images.SetKeyName(1, "Progress.png");
+            this.imlRegister.Images.SetKeyName(2, "CompanyTrade.png");
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.Image = global::OLKI.Programme.BeOrSy.Properties.Resources.Cancel;
+            this.btnCancel.Location = new System.Drawing.Point(590, 486);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(110, 23);
+            this.btnCancel.TabIndex = 2;
+            this.btnCancel.Text = "&Abbrechen";
+            this.btnCancel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnCancel.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            // 
+            // btnOk
+            // 
+            this.btnOk.Image = global::OLKI.Programme.BeOrSy.Properties.Resources.Ok;
+            this.btnOk.Location = new System.Drawing.Point(12, 486);
+            this.btnOk.Name = "btnOk";
+            this.btnOk.Size = new System.Drawing.Size(110, 23);
+            this.btnOk.TabIndex = 1;
+            this.btnOk.Text = "&Ok";
+            this.btnOk.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnOk.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnOk.UseVisualStyleBackColor = true;
+            this.btnOk.Click += new System.EventHandler(this.btnOk_Click);
+            // 
+            // toolTip
+            // 
+            this.toolTip.IsBalloon = true;
+            this.toolTip.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Warning;
+            // 
+            // erpProgressList
+            // 
+            this.erpProgressList.ContainerControl = this;
+            // 
             // prgProgressTemplateEditor
             // 
             this.prgProgressTemplateEditor.LineColor = System.Drawing.SystemColors.ControlDark;
@@ -574,58 +717,38 @@
             this.chLsvProgressTemplates_Weight.Text = "Gewichtung";
             this.chLsvProgressTemplates_Weight.Width = 90;
             // 
-            // imlProgress
+            // lsvTrades
             // 
-            this.imlProgress.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imlProgress.ImageStream")));
-            this.imlProgress.TransparentColor = System.Drawing.Color.Transparent;
-            this.imlProgress.Images.SetKeyName(0, "Progress_Active.png");
-            this.imlProgress.Images.SetKeyName(1, "Progress_Finish.png");
-            this.imlProgress.Images.SetKeyName(2, "Progress_FinishLowPriority.png");
-            this.imlProgress.Images.SetKeyName(3, "Progress.png");
+            this.lsvTrades.AllowDragAndDropSort = true;
+            this.lsvTrades.AllowDrop = true;
+            this.lsvTrades.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.lsvTrades.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.chLsvTrades_Title,
+            this.chLsvTrades_TitleNew});
+            this.lsvTrades.ColumnWidths = ((System.Collections.Generic.List<int>)(resources.GetObject("lsvTrades.ColumnWidths")));
+            this.lsvTrades.FullRowSelect = true;
+            this.lsvTrades.GridLines = true;
+            this.lsvTrades.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.lsvTrades.HideSelection = false;
+            this.lsvTrades.Location = new System.Drawing.Point(6, 6);
+            this.lsvTrades.Name = "lsvTrades";
+            this.lsvTrades.SelectAllKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.A)));
+            this.lsvTrades.Size = new System.Drawing.Size(668, 348);
+            this.lsvTrades.SmallImageList = this.imlTrades;
+            this.lsvTrades.TabIndex = 0;
+            this.lsvTrades.UseCompatibleStateImageBehavior = false;
+            this.lsvTrades.View = System.Windows.Forms.View.Details;
+            this.lsvTrades.SelectedIndexChanged += new System.EventHandler(this.lsvTrades_SelectedIndexChanged);
             // 
-            // imlRegister
+            // chLsvTrades_Title
             // 
-            this.imlRegister.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imlRegister.ImageStream")));
-            this.imlRegister.TransparentColor = System.Drawing.Color.Transparent;
-            this.imlRegister.Images.SetKeyName(0, "Settings.png");
-            this.imlRegister.Images.SetKeyName(1, "Progress.png");
-            this.imlRegister.Images.SetKeyName(2, "Application.png");
+            this.chLsvTrades_Title.Text = "Benennung";
+            this.chLsvTrades_Title.Width = 315;
             // 
-            // btnCancel
+            // chLsvTrades_TitleNew
             // 
-            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.Image = global::OLKI.Programme.BeOrSy.Properties.Resources.Cancel;
-            this.btnCancel.Location = new System.Drawing.Point(590, 486);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(110, 23);
-            this.btnCancel.TabIndex = 2;
-            this.btnCancel.Text = "&Abbrechen";
-            this.btnCancel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnCancel.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnCancel.UseVisualStyleBackColor = true;
-            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-            // 
-            // btnOk
-            // 
-            this.btnOk.Image = global::OLKI.Programme.BeOrSy.Properties.Resources.Ok;
-            this.btnOk.Location = new System.Drawing.Point(12, 486);
-            this.btnOk.Name = "btnOk";
-            this.btnOk.Size = new System.Drawing.Size(110, 23);
-            this.btnOk.TabIndex = 1;
-            this.btnOk.Text = "&Ok";
-            this.btnOk.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnOk.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnOk.UseVisualStyleBackColor = true;
-            this.btnOk.Click += new System.EventHandler(this.btnOk_Click);
-            // 
-            // toolTip
-            // 
-            this.toolTip.IsBalloon = true;
-            this.toolTip.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Warning;
-            // 
-            // erpProgressList
-            // 
-            this.erpProgressList.ContainerControl = this;
+            this.chLsvTrades_TitleNew.Text = "Neue Benennung";
+            this.chLsvTrades_TitleNew.Width = 315;
             // 
             // ProjectSettingsForm
             // 
@@ -636,6 +759,7 @@
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnOk);
             this.Controls.Add(this.tabSettings);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -653,6 +777,9 @@
             this.grbAppProgressTemplate.ResumeLayout(false);
             this.grbAppProgressTemplate.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudTemplateWeight)).EndInit();
+            this.tpTabSettings_Trade.ResumeLayout(false);
+            this.grbEditTradeItem.ResumeLayout(false);
+            this.grbEditTradeItem.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.erpProgressList)).EndInit();
             this.ResumeLayout(false);
 
@@ -709,5 +836,15 @@
         private System.Windows.Forms.Button btnDirectorysRename;
         private System.Windows.Forms.CheckBox chkCheckRemindersOnOpen;
         private System.Windows.Forms.CheckBox chkSettingsRenameAutosave;
+        private System.Windows.Forms.TabPage tpTabSettings_Trade;
+        private System.Windows.Forms.GroupBox grbEditTradeItem;
+        private System.Windows.Forms.Button btnTradeItemUndoDelete;
+        private Toolbox.Widgets.SortListView lsvTrades;
+        private System.Windows.Forms.ColumnHeader chLsvTrades_Title;
+        private System.Windows.Forms.ColumnHeader chLsvTrades_TitleNew;
+        private System.Windows.Forms.TextBox txtTradeItemTitle;
+        private System.Windows.Forms.Label lblTradeItemTitle;
+        private System.Windows.Forms.Button btnTradeItemDelete;
+        private System.Windows.Forms.ImageList imlTrades;
     }
 }

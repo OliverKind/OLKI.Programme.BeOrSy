@@ -19,7 +19,7 @@ namespace OLKI.Programme.BeOrSy.Properties {
     // -Klasse über ein Tool wie ResGen oder Visual Studio automatisch generiert.
     // Um einen Member hinzuzufügen oder zu entfernen, bearbeiten Sie die .ResX-Datei und führen dann ResGen
     // mit der /str-Option erneut aus, oder Sie erstellen Ihr VS-Projekt neu.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Stringtable {
@@ -1088,6 +1088,15 @@ namespace OLKI.Programme.BeOrSy.Properties {
         internal static string _0x0046m {
             get {
                 return ResourceManager.GetString("0x0046m", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die -- Mehrere Einträge ausgewählt -- ähnelt.
+        /// </summary>
+        internal static string _0x0047 {
+            get {
+                return ResourceManager.GetString("0x0047", resourceCulture);
             }
         }
     }
