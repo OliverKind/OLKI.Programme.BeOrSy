@@ -1,4 +1,12 @@
 # BeOrSy - Bewerbungsorganisationssystem
+## [3.3.4.24] - 2026-11-29
+### Added
+- Trade management, at project settings form
+
+### Fixed
+- Company city quick Filter list not updated, if company trade was changed at company edit form
+- Company trade quick Filter list not updated, if company trade was changed at company edit form
+
 ## [3.3.3.23] - 2026-11-15
 ### Added
  - CompanyTerminated Checkbox to project main form

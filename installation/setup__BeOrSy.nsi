@@ -1,4 +1,4 @@
-;NSIS Installer for BeOrSy 3.3.3.23
+;NSIS Installer for BeOrSy 3.3.4.24
 ;Using Modern Interface, Setup-Options, etc.
 ;Written by Oliver Kind
 
@@ -21,7 +21,7 @@
 ;Defining
 
   !define AppName          'BeOrSy'
-  !define Version          '3.3.3.23'
+  !define Version          '3.3.4.24'
   !define Company          'OLKI-Software'
   !define Comments         'Ein Programm für Bewerber/-innen um sie im Bewerbungsprozess zu unterstützen.'
   !define Copyright        '2026 - Oliver Kind'
